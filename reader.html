@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oktob Reader</title>
+    <meta name="description" content="Read your favorite novels on Oktob - the best web novel platform.">
+    <link rel="stylesheet" href="reader.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body class="theme-light">
+<!-- Reading Progress Bar -->
+<div id="progressBar"></div>
+<!-- Top Navbar -->
+<header class="reader-nav" id="readerNav">
+    <div class="nav-left">
+        <a href="oktob.html" class="back-btn" title="Back to Home">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <div class="nav-novel-info">
+            <span id="navNovelTitle" class="nav-title">Loading...</span>
+            <span id="navChapterLabel" class="nav-chapter">Chapter —</span>
+        </div>
+    </div>
+    <div class="nav-right">
+        <button class="nav-btn" id="settingsToggle" title="Reading Settings">
+            <i class="fa-solid fa-sliders"></i>
+        </button>
+        <button class="nav-btn" id="chaptersToggle" title="Chapter List">
+            <i class="fa-solid fa-list"></i>
+        </button>
+    </div>
+</header>
+<!-- Settings Panel -->
+<div class="settings-panel" id="settingsPanel">
+    <h3><i class="fa-solid fa-palette"></i> Reading Settings</h3>
+    <div class="setting-group">
+        <label>Font Size</label>
+        <div class="font-controls">
+            <button id="fontMinus"><i class="fa-solid fa-minus"></i></button>
+            <span id="fontSizeLabel">18px</span>
+            <button id="fontPlus"><i class="fa-solid fa-plus"></i></button>
+        </div>
+    </div>
+    <div class="setting-group">
+        <label>Line Height</label>
+        <input type="range" id="lineHeightSlider" min="1.4" max="2.8" step="0.1" value="1.9">
+    </div>
+    <div class="setting-group">
+        <label>Theme</label>
+        <div class="theme-switcher">
+            <button class="theme-btn active" data-theme="theme-light" title="Light">☀️ Light</button>
+            <button class="theme-btn" data-theme="theme-sepia" title="Sepia">📜 Sepia</button>
+            <button class="theme-btn" data-theme="theme-dark" title="Dark">🌙 Dark</button>
+        </div>
+    </div>
+    <div class="setting-group">
+        <label>Font Family</label>
+        <div class="font-family-switcher">
+            <button class="font-family-btn active" data-font="Merriweather">Serif</button>
+            <button class="font-family-btn" data-font="Inter">Sans</button>
+        </div>
+    </div>
+</div>
+<!-- Chapters Panel -->
+<div class="chapters-panel" id="chaptersPanel">
+    <div class="panel-header">
+        <h3><i class="fa-solid fa-list"></i> Chapters</h3>
+        <button id="closeChapts"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="chapListContainer">
+        <p class="panel-loading">Loading chapters...</p>
+    </div>
+</div>
+<div class="overlay" id="overlay"></div>
+<!-- Main Reader -->
+<main class="reader-main" id="readerMain">
+    <!-- Novel Cover & Info -->
+    <div class="novel-info-bar" id="novelInfoBar">
+        <div class="novel-cover-thumb" id="novelCoverThumb">
+            <img id="novelCoverImg" src="" alt="Cover">
+        </div>
+        <div class="novel-meta">
+            <h1 id="novelTitleMain">Loading...</h1>
+            <p id="novelAuthor" class="meta-author"><i class="fa-solid fa-user-pen"></i> <span>—</span></p>
+            <button id="giftAuthorBtn" class="gift-author-btn" style="display:none;">
+                <i class="fa-solid fa-gift"></i> 3ti Coins l Author
+            </button>
+            <div class="meta-badges" id="metaBadges"></div>
+            <p id="novelSynopsisReader" class="meta-synopsis"></p>
+            <!-- Rating Widget -->
+            <div class="rating-widget" id="ratingWidget">
+                <div class="stars" id="starsContainer">
+                    <i class="fa-solid fa-star star" data-value="1"></i>
+                    <i class="fa-solid fa-star star" data-value="2"></i>
+                    <i class="fa-solid fa-star star" data-value="3"></i>
+                    <i class="fa-solid fa-star star" data-value="4"></i>
+                    <i class="fa-solid fa-star star" data-value="5"></i>
+                </div>
+                <span id="ratingAverageText">No ratings yet</span>
+            </div>
+        </div>
+    </div>
+    <!-- Chapter Content -->
+    <article class="chapter-box" id="chapterBox">
+        <div class="chapter-header">
+            <h2 id="chapterTitle" class="chapter-title-display">Select a Chapter</h2>
+            <p id="chapterDate" class="chapter-date"></p>
+        </div>
+        <div class="chapter-content" id="chapterContent">
+            <div class="start-reading">
+                <i class="fa-solid fa-book-open-reader"></i>
+                <p>Select a chapter from the list to start reading.</p>
+                <button id="openChaptersBtn">
+                    <i class="fa-solid fa-list"></i> View Chapters
+                </button>
+            </div>
+        </div>
+    </article>
+    <!-- Chapter Navigation -->
+    <div class="chapter-nav" id="chapterNav" style="display:none">
+        <button id="prevChapBtn" class="nav-chapter-btn" disabled>
+            <i class="fa-solid fa-chevron-left"></i> Previous
+        </button>
+        <span id="chapPosition" class="chap-position">1 / 1</span>
+        <button id="nextChapBtn" class="nav-chapter-btn">
+            Next <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+    <!-- Comments Section -->
+    <section class="comments-section" id="commentsSection">
+        <h3><i class="fa-solid fa-comments"></i> Comments (<span id="commentsCount">0</span>)</h3>
+        <div class="comment-form" id="commentForm">
+            <textarea id="commentInput" placeholder="Write a comment..." rows="3"></textarea>
+            <button id="commentSubmitBtn">Post Comment</button>
+        </div>
+        <div id="commentsList">
+            <p class="panel-loading">Loading comments...</p>
+        </div>
+    </section>
+</main>
+<script src="reader.js"></script>
+</body>
+</html>

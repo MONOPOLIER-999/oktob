@@ -1,0 +1,34 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background: #f5f6fa; min-height: 100vh; }
+
+.topup-wrap { max-width: 560px; margin: 0 auto; padding: 40px 24px 80px; }
+
+.back-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #6366f1; font-weight: 600; font-size: 14px; margin-bottom: 24px; }
+
+.balance-card { background: linear-gradient(135deg, #f59e0b, #ef4444); border-radius: 16px; padding: 28px; color: white; margin-bottom: 30px; box-shadow: 0 8px 20px rgba(239,68,68,0.25); }
+.balance-label { font-size: 13px; opacity: 0.9; }
+.balance-card h1 { font-size: 40px; margin-top: 6px; display: flex; align-items: center; gap: 10px; }
+
+.section-title { font-size: 18px; font-weight: 700; color: #20232d; margin-bottom: 6px; }
+
+.demo-note { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; font-size: 13px; padding: 10px 14px; border-radius: 10px; margin-bottom: 20px; display: flex; gap: 8px; align-items: flex-start; }
+
+.packs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.pack { background: white; border: 2px solid #eee; border-radius: 12px; padding: 18px; text-align: center; cursor: pointer; transition: 0.2s; display: flex; flex-direction: column; gap: 6px; }
+.pack:hover { border-color: #c7d2fe; }
+.pack.selected { border-color: #6366f1; background: #eef2ff; }
+.pack-coins { font-size: 20px; font-weight: 700; color: #20232d; }
+.pack-price { font-size: 12px; color: #999; }
+
+.custom-amount { margin-bottom: 24px; }
+.custom-amount label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 8px; }
+.custom-amount input { width: 100%; padding: 12px 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 15px; outline: none; }
+.custom-amount input:focus { border-color: #6366f1; }
+
+.btn-confirm { width: 100%; background: #6366f1; color: white; border: none; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; }
+.btn-confirm:hover:not(:disabled) { background: #4f52d6; }
+.btn-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.topup-msg { margin-top: 16px; text-align: center; font-size: 14px; font-weight: 600; min-height: 20px; }
+.topup-msg.success { color: #16a34a; }
+.topup-msg.error { color: #dc2626; }

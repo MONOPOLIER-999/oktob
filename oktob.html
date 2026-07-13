@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكتب | اكتشف روايات لا تُنسى</title>
+    <meta name="description" content="أكتب — منصة عربية للقراءة والكتابة الإبداعية. اقرأ الروايات، انشر إبداعاتك، وابنِ جمهورك.">
+    <link rel="stylesheet" href="oktob.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar" id="navbar">
+          <div class="nav-container">
+            <!-- Logo -->
+            <a href="oktob.html" class="logo" id="logoLink">
+              <img src="logo.png" alt="أكتب">
+              <span class="logo-ar">أكتب</span>
+              <span class="logo-en" style="display:none;">Oktob</span>
+            </a>
+            <!-- Nav Links -->
+            <ul class="nav-links" id="navLinks">
+              <li><a href="#" id="navBrowse" data-i18n="browse">استعراض</a></li>
+              <li><a href="#" id="navRankings" data-i18n="rankings">التصنيفات</a></li>
+              <li><a href="create.html" id="navWrite" data-i18n="write">اكتب</a></li>
+              <li><a href="#" class="highlight" id="navContest" data-i18n="contest">مسابقة 50K$</a></li>
+            </ul>
+            <!-- Search -->
+            <div class="search-box">
+              <input type="text" id="searchInput" data-i18n-placeholder="searchPh" placeholder="ابحث عن رواية...">
+              <button class="search-btn" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <!-- Right Menu -->
+            <!-- Combined User Menu Dropdown -->
+            <div class="user-menu-container" id="userMenuContainer">
+              <button class="user-menu-btn" id="userMenuBtn" title="Menu">
+                <i class="fa-solid fa-bars menu-bars-icon"></i>
+                <i class="fa-solid fa-circle-user avatar-icon"></i>
+              </button>
+              <div class="user-menu-dropdown" id="userMenuDropdown">
+                <!-- Content generated dynamically in oktob.js -->
+              </div>
+            </div>
+          </div>
+        </nav>
+    </header>
+    <!-- HERO -->
+    <section class="hero">
+        <!-- Decorative Arabic Motif -->
+        <div class="arabic-motif" aria-hidden="true">
+          <div class="motif-ring motif-ring-1"></div>
+          <div class="motif-ring motif-ring-2"></div>
+          <div class="motif-ring motif-ring-3"></div>
+        </div>
+        <div class="hero-left">
+            <div class="hero-image">
+                <img src="lotm.jpg" id="slider-img" alt="Novel Cover">
+                <div class="hero-img-glow"></div>
+            </div>
+            <div class="hero-content">
+                <span class="hero-tag" id="slider-tag" data-i18n="weeklyPick">اختيار الأسبوع</span>
+                <h1 id="slider-title">Lord of Mysteries</h1>
+                <p id="slider-desc">
+                    مع ظهور البخار والآلات، من يمكنه أن يصبح من أبعاد؟ في باطن التاريخ تكمن أسرار لا يُستهان بها.
+                </p>
+                <div class="hero-buttons">
+                    <button class="read-btn" id="readNowBtn">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span data-i18n="readNow">اقرأ الآن</span>
+                    </button>
+                    <button class="library-add" id="libraryAddBtn">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span data-i18n="addLibrary">+ مكتبتي</span>
+                    </button>
+                </div>
+                <div class="slider-dots" id="sliderDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+        </div>
+        <aside class="hero-right">
+            <div class="author-card">
+                <div class="author-icon">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </div>
+                <h2 data-i18n="becomeAuthor">كن كاتباً</h2>
+                <p data-i18n="becomeAuthorDesc">انشر رواياتك واوصل إلى آلاف القراء حول العالم.</p>
+                <a href="create.html" class="author-btn" id="startWritingBtn">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span data-i18n="startWriting">ابدأ الكتابة</span>
+                </a>
+                <hr class="author-hr">
+                <h3 data-i18n="whyOktob">لماذا أكتب؟</h3>
+                <ul class="why-list">
+                    <li><i class="fa-solid fa-check"></i> <span data-i18n="feat1">نشر روايات بلا حدود</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-i18n="feat2">محرر فصول احترافي</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-i18n="feat3">ابنِ جمهورك الخاص</span></li>
+                    <li><i class="fa-solid fa-check"></i> <span data-i18n="feat4">اكسب من قصصك</span></li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+    <!-- WEEKLY FEATURED -->
+    <section class="featured" id="featured">
+        <div class="section-title">
+            <div class="section-title-text">
+                <span class="section-label" data-i18n="weeklyLabel">أسبوعياً</span>
+                <h2 data-i18n="weeklyFeatured">الروايات المميزة</h2>
+            </div>
+            <a href="#" class="view-all-btn" id="viewAllBtn">
+                <span data-i18n="viewAll">عرض الكل</span>
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+        </div>
+        <div class="books-grid" id="booksGrid">
+            <div class="loading-skeleton"></div>
+            <div class="loading-skeleton"></div>
+            <div class="loading-skeleton"></div>
+            <div class="loading-skeleton"></div>
+            <div class="loading-skeleton"></div>
+            <div class="loading-skeleton"></div>
+        </div>
+    </section>
+    <!-- GENRES SECTION -->
+    <section class="genres-section">
+        <div class="genres-inner">
+            <h2 data-i18n="exploreGenres">استكشف الأنواع</h2>
+            <div class="genres-grid">
+                <a href="#" class="genre-card" data-genre="Fantasy">
+                    <span class="genre-icon">⚔️</span>
+                    <span data-i18n="gFantasy">فانتازيا</span>
+                </a>
+                <a href="#" class="genre-card" data-genre="Romance">
+                    <span class="genre-icon">💞</span>
+                    <span data-i18n="gRomance">رومانسية</span>
+                </a>
+                <a href="#" class="genre-card" data-genre="Mystery">
+                    <span class="genre-icon">🔍</span>
+                    <span data-i18n="gMystery">غموض</span>
+                </a>
+                <a href="#" class="genre-card" data-genre="Action">
+                    <span class="genre-icon">💥</span>
+                    <span data-i18n="gAction">أكشن</span>
+                </a>
+                <a href="#" class="genre-card" data-genre="Sci-Fi">
+                    <span class="genre-icon">🚀</span>
+                    <span data-i18n="gScifi">خيال علمي</span>
+                </a>
+                <a href="#" class="genre-card" data-genre="Horror">
+                    <span class="genre-icon">👁️</span>
+                    <span data-i18n="gHorror">رعب</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- TOAST -->
+    <div class="toast-container" id="toastContainer"></div>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h2>أكتب</h2>
+                <p data-i18n="footerTagline">اقرأ قصصاً رائعة.<br>انشر خيالك.</p>
+                <div class="footer-socials">
+                    <a href="#" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" title="Discord"><i class="fa-brands fa-discord"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="explore">استكشف</h4>
+                <a href="#featured" data-i18n="browse">استعراض</a>
+                <a href="#" data-i18n="rankings">التصنيفات</a>
+                <a href="#" data-i18n="genres">الأنواع</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="authors">الكتاب</h4>
+                <a href="create.html" data-i18n="write">اكتب</a>
+                <a href="create.html" data-i18n="dashboard">لوحة التحكم</a>
+            </div>
+            <div class="footer-links">
+                <h4 data-i18n="support">الدعم</h4>
+                <a href="#" data-i18n="helpCenter">مركز المساعدة</a>
+                <a href="#" data-i18n="contact">تواصل معنا</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <span>© 2026 أكتب. <span data-i18n="allRights">جميع الحقوق محفوظة.</span></span>
+        </div>
+    </footer>
+    <script src="oktob.js"></script>
+</body>
+</html>

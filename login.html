@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Oktob</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+<div class="auth-screen">
+
+    <!-- Left: brand / editorial panel -->
+    <aside class="brand-panel">
+        <a href="oktob.html" class="brand-mark">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <span>Oktob</span>
+        </a>
+
+        <div class="brand-copy">
+            <h1 class="brand-headline">
+                Continue your story<span class="type-cursor">|</span>
+            </h1>
+            <p class="brand-sub">
+                Every great novel was once an empty page. Pick up right where your readers left off.
+            </p>
+        </div>
+
+        <div class="brand-quote">
+            <p>“There is no greater agony than bearing an untold story inside you.”</p>
+            <span>— Maya Angelou</span>
+        </div>
+
+        <div class="brand-glow"></div>
+    </aside>
+
+    <!-- Right: login form -->
+    <main class="form-panel">
+        <div class="form-wrap">
+
+            <a href="oktob.html" class="mobile-brand">
+                <i class="fa-solid fa-feather-pointed"></i> Oktob
+            </a>
+
+            <div class="form-heading">
+                <h2>Welcome back</h2>
+                <p>Log in to keep writing, publishing, and connecting with your readers.</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <div class="input-shell">
+                        <i class="fa-regular fa-envelope"></i>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-shell">
+                        <i class="fa-solid fa-lock"></i>
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                        <button type="button" class="toggle-visibility" id="togglePassword" aria-label="Show password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span>Log in</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <div class="form-footer">
+                Don't have an account yet?
+                <a href="register.html">Create one</a>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script src="login.js"></script>
+<script>
+    // Purely cosmetic: show/hide password. Does not touch login logic in login.js.
+    const toggleBtn = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+    if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener("click", () => {
+            const isHidden = passwordInput.type === "password";
+            passwordInput.type = isHidden ? "text" : "password";
+            toggleBtn.innerHTML = isHidden
+                ? '<i class="fa-regular fa-eye-slash"></i>'
+                : '<i class="fa-regular fa-eye"></i>';
+            toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        });
+    }
+</script>
+
+</body>
+</html>

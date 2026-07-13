@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oktob Studio | Story Management</title>
+    <link rel="stylesheet" href="create.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .novel-workspace { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; padding: 40px; max-width: 1200px; margin: auto; }
+        .editor-box, .chapters-box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        .form-group input, .form-group textarea { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        .form-group textarea { height: 250px; resize: vertical; font-size: 15px; line-height: 1.6; }
+        .btn-publish { background: #2ed573; color: white; border: none; padding: 12px 25px; border-radius: 8px; cursor: pointer; font-weight: 600; width: 100%; transition: 0.3s; }
+        .btn-publish:hover { background: #26af5f; }
+        .chapter-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background:#f8f9fa; border-bottom: 1px solid #eee; border-radius: 8px; margin-bottom: 8px; gap: 10px; }
+        .chap-item-info { flex: 1; min-width: 0; }
+        .chap-item-info strong { display: block; font-size: 14px; color: #20232d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chap-item-info span { font-size: 12px; color: #888; }
+        .chap-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .chap-edit-btn, .chap-delete-btn { width: 32px; height: 32px; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+        .chap-edit-btn { background: #e0f2fe; color: #3b82f6; }
+        .chap-edit-btn:hover { background: #3b82f6; color: white; }
+        .chap-delete-btn { background: #fee2e2; color: #ef4444; }
+        .chap-delete-btn:hover { background: #ef4444; color: white; }
+        .back-link { display: inline-block; margin-bottom: 20px; text-decoration: none; color: #3b82f6; font-weight: 500; }
+        /* Edit inline form */
+        .edit-chapter-form { background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; padding: 16px; margin-top: 8px; display: none; flex-direction: column; gap: 10px; }
+        .edit-chapter-form input, .edit-chapter-form textarea { width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 7px; font-size: 13px; outline: none; font-family: inherit; }
+        .edit-chapter-form textarea { height: 140px; resize: vertical; line-height: 1.6; }
+        .edit-chapter-form .edit-actions { display: flex; gap: 8px; justify-content: flex-end; }
+        .edit-chapter-form .btn-save-edit { background: #3b82f6; color: white; border: none; padding: 8px 18px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        .edit-chapter-form .btn-cancel-edit { background: #e5e7eb; color: #374151; border: none; padding: 8px 14px; border-radius: 7px; font-weight: 600; cursor: pointer; font-size: 13px; }
+        /* Delete confirm */
+        .delete-confirm-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 999; display: none; align-items: center; justify-content: center; }
+        .delete-confirm-overlay.open { display: flex; }
+        .delete-confirm-box { background: white; border-radius: 14px; padding: 28px; width: 340px; max-width: 92vw; box-shadow: 0 20px 60px rgba(0,0,0,0.2); text-align: center; }
+        .delete-confirm-box h3 { font-size: 17px; color: #20232d; margin-bottom: 10px; }
+        .delete-confirm-box p { font-size: 14px; color: #555; margin-bottom: 22px; line-height: 1.6; }
+        .delete-confirm-actions { display: flex; gap: 10px; justify-content: center; }
+        .btn-confirm-del { background: #ef4444; color: white; border: none; padding: 10px 22px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 14px; }
+        .btn-confirm-del:hover { background: #dc2626; }
+        .btn-cancel-del { background: #e5e7eb; color: #374151; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 14px; }
+
+        /* AI Writing Assistant */
+        .ai-box { margin-top: 20px; border-top: 1px solid #eee; padding-top: 20px; }
+        .ai-box h3 { margin: 0 0 12px; font-size: 15px; color: #20232d; }
+        .ai-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+        .ai-btn { background: #eef2ff; color: #3b46e0; border: none; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+        .ai-btn:hover { background: #dde3fc; }
+        .ai-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+        .ai-output { background: #f8f9fa; border: 1px dashed #ddd; border-radius: 8px; padding: 12px; font-size: 14px; line-height: 1.6; color: #333; min-height: 30px; white-space: pre-wrap; margin-bottom: 10px; display: none; }
+        .ai-output-actions { display: none; gap: 8px; }
+        .ai-output-actions button { border: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+        .ai-insert { background: #2ed573; color: white; }
+        .ai-dismiss { background: #eee; color: #555; }
+    </style>
+</head>
+<body>
+<div style="background: #20232d; padding: 15px 40px; color: white; display: flex; justify-content: space-between; align-items: center;">
+    <h2>Oktob Writer Studio</h2>
+    <a href="create.html" style="color: white; text-decoration: none;"><i class="fa-solid fa-arrow-left"></i> Back to Studio</a>
+</div>
+<div class="novel-workspace">
+    <div class="chapters-box">
+        <!-- Novel Meta Details -->
+        <h2 id="novelTitle" style="margin-top:0; color: #20232d; font-size:24px; font-weight: 700;">Novel Title</h2>
+        <span id="novelGenre" style="font-size: 12px; color: #3b82f6; background: #e0f2fe; padding: 4px 12px; border-radius: 20px; font-weight: 600; display: inline-block; margin-bottom: 12px;">Genre</span>
+        <p id="novelSynopsis" style="color: #555; font-size: 14px; line-height: 1.5; margin-bottom: 20px;">Synopsis...</p>
+        <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+        <h3>Published Chapters</h3>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+        <div id="chaptersContainer">
+            <p style="color: #888;">Loading chapters...</p>
+        </div>
+    </div>
+    <div class="editor-box">
+        <h3>Write New Chapter</h3>
+        <hr style="margin: 15px 0; border: none; border-top: 1px solid #eee;">
+        
+        <div class="form-group">
+            <label for="chapNum">Chapter Number</label>
+            <input type="number" id="chapNum" placeholder="e.g., 1" required min="1">
+        </div>
+        <div class="form-group">
+            <label for="chapTitle">Chapter Title</label>
+            <input type="text" id="chapTitle" placeholder="Enter chapter title" required>
+        </div>
+        <div class="form-group">
+            <label for="chapContent">Story Content</label>
+            <textarea id="chapContent" placeholder="Start your imagination here..." required></textarea>
+        </div>
+        <button id="publishChapterBtn" class="btn-publish"><i class="fa-solid fa-cloud-arrow-up"></i> Publish Chapter</button>
+
+        <!-- AI Writing Assistant -->
+        <div class="ai-box">
+            <h3><i class="fa-solid fa-wand-magic-sparkles"></i> AI Writing Assistant</h3>
+            <div class="ai-actions">
+                <button class="ai-btn" id="aiContinue" data-action="continue">✨ Kmml li ktebt</button>
+                <button class="ai-btn" id="aiImprove" data-action="improve">🪄 Hssen l-paragraph</button>
+                <button class="ai-btn" id="aiGrammar" data-action="grammar">✅ Sahi l-ghlat</button>
+                <button class="ai-btn" id="aiIdeas" data-action="ideas">💡 3tini idea</button>
+            </div>
+            <div class="ai-output" id="aiOutput"></div>
+            <div class="ai-output-actions" id="aiOutputActions">
+                <button class="ai-insert" id="aiInsertBtn">➕ Zid f l-chapter</button>
+                <button class="ai-dismiss" id="aiDismissBtn">✖ Tnahi</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Delete Confirm Overlay -->
+<div class="delete-confirm-overlay" id="deleteConfirmOverlay">
+    <div class="delete-confirm-box">
+        <h3>🗑️ Delete Chapter</h3>
+        <p id="deleteConfirmMsg">Are you sure you want to delete this chapter? This cannot be undone.</p>
+        <div class="delete-confirm-actions">
+            <button class="btn-cancel-del" id="cancelDeleteChapBtn">Cancel</button>
+            <button class="btn-confirm-del" id="confirmDeleteChapBtn">Delete</button>
+        </div>
+    </div>
+</div>
+<script src="novel.js"></script>
+</body>
+</html>

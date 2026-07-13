@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكتب — استوديو الكاتب</title>
+    <meta name="description" content="استوديو الكاتب في أكتب — أنشئ روواياتك، أدر فصولك، وتابع إحصائياتك.">
+    <link rel="stylesheet" href="create.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+<div class="dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <!-- Back to Oktob -->
+        <a href="oktob.html" class="back-home-btn" title="العودة للرئيسية">
+            <i class="fa-solid fa-arrow-right"></i>
+            <span data-i18n="backHome">الرئيسية</span>
+        </a>
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <div class="sidebar-logo-text">
+                <span class="logo-ar-text">أكتب</span>
+                <span class="logo-sub">Studio</span>
+            </div>
+        </div>
+        <!-- Nav -->
+        <ul>
+            <li class="active" id="navDashboard">
+                <i class="fa-solid fa-house"></i>
+                <span data-i18n="dashboard">Dashboard</span>
+            </li>
+            <li id="newNovelBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="newNovel">New Novel</span>
+            </li>
+            <li id="navMyNovels">
+                <i class="fa-solid fa-book"></i>
+                <span data-i18n="myNovels">My Novels</span>
+            </li>
+            <li id="navDrafts">
+                <i class="fa-solid fa-file"></i>
+                <span data-i18n="drafts">Drafts</span>
+            </li>
+            <li id="navStats">
+                <i class="fa-solid fa-chart-line"></i>
+                <span data-i18n="statistics">Statistics</span>
+            </li>
+            <li id="navSettings">
+                <i class="fa-solid fa-gear"></i>
+                <span data-i18n="settings">Settings</span>
+            </li>
+        </ul>
+        <!-- Sidebar Footer: Lang + Theme -->
+        <div class="sidebar-footer">
+            <!-- Language Switcher -->
+            <div class="lang-switcher">
+                <button class="lang-btn active" data-lang="ar">ع</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="fr">FR</button>
+            </div>
+            <!-- Theme Switcher -->
+            <div class="sidebar-theme-switcher">
+                <span class="sidebar-theme-label" data-i18n="theme">Theme</span>
+                <div class="theme-dots-row">
+                    <button class="theme-dot-btn active" data-theme="dark" title="Dark Night">
+                        <span class="tdot" style="background:#1e2235;"></span>
+                    </button>
+                    <button class="theme-dot-btn" data-theme="gold" title="Desert Gold">
+                        <span class="tdot" style="background:#c9922a;"></span>
+                    </button>
+                    <button class="theme-dot-btn" data-theme="emerald" title="Emerald Ink">
+                        <span class="tdot" style="background:#10b981;"></span>
+                    </button>
+                    <button class="theme-dot-btn" data-theme="rose" title="Rose Petal">
+                        <span class="tdot" style="background:#db2777;"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <!-- Main -->
+    <main class="main">
+        <div class="top">
+            <h1 data-i18n="authorDashboard">Author Dashboard</h1>
+            <button id="newNovelTop">
+                <i class="fa-solid fa-plus"></i>
+                <span data-i18n="newNovel">New Novel</span>
+            </button>
+        </div>
+        <!-- Stat Cards -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg,#3b82f6,#6366f1)">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="card-info">
+                    <h2 id="novelsCount">0</h2>
+                    <p data-i18n="novels">Novels</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg,#10b981,#06b6d4)">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <div class="card-info">
+                    <h2 id="chaptersCount">0</h2>
+                    <p data-i18n="chapters">Chapters</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg,#f59e0b,#ef4444)">
+                    <i class="fa-solid fa-eye"></i>
+                </div>
+                <div class="card-info">
+                    <h2 id="viewsCount">0</h2>
+                    <p data-i18n="views">Views</p>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-icon" style="background: linear-gradient(135deg,#fbbf24,#f59e0b)">
+                    <i class="fa-solid fa-coins"></i>
+                </div>
+                <div class="card-info">
+                    <h2 id="coinsCount">0</h2>
+                    <p>Coins</p>
+                </div>
+                <button id="withdrawBtn" class="withdraw-mini-btn" title="تحويل الكوينز">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Section Title + Content -->
+        <h2 class="title" id="sectionTitle" data-i18n="myNovels">My Novels</h2>
+        <div id="novelsContainer">
+            <p class="empty" data-i18n="noNovels">You haven't created any novel yet.</p>
+        </div>
+    </main>
+</div>
+<!-- Create/Edit Popup -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<div class="popup-header">
+    <h2 id="popupTitle" data-i18n="createNovel">Create New Novel</h2>
+    <button class="popup-close" id="popupClose"><i class="fa-solid fa-xmark"></i></button>
+</div>
+<div class="form-row">
+    <div class="form-group full">
+        <label data-i18n="novelTitle">Novel Title</label>
+        <input id="title" type="text" data-i18n-placeholder="novelTitlePh" placeholder="Enter your novel title" />
+    </div>
+</div>
+<div class="form-row">
+    <div class="form-group">
+        <label data-i18n="genre">Genre</label>
+        <select id="genre">
+            <option value="Fantasy">Fantasy</option>
+            <option value="Action">Action</option>
+            <option value="Romance">Romance</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Horror">Horror</option>
+            <option value="Urban">Urban</option>
+            <option value="Mystery">Mystery</option>
+            <option value="Sci-Fi">Sci-Fi</option>
+            <option value="Historical">Historical</option>
+            <option value="Cultivation">Cultivation</option>
+            <option value="Eastern Fantasy">Eastern Fantasy</option>
+            <option value="Isekai">Isekai</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label data-i18n="language">Language</label>
+        <select id="novelLanguage">
+            <option value="Arabic">🇲🇦 العربية</option>
+            <option value="English">🇬🇧 English</option>
+            <option value="French">🇫🇷 Français</option>
+        </select>
+    </div>
+</div>
+<div class="form-row">
+    <div class="form-group">
+        <label data-i18n="status">Status</label>
+        <select id="novelStatus">
+            <option value="Ongoing">📖 Ongoing</option>
+            <option value="Completed">✅ Completed</option>
+            <option value="Hiatus">⏸ Hiatus</option>
+            <option value="Draft">📝 Draft</option>
+        </select>
+    </div>
+    <div class="form-group">
+        <label data-i18n="hashtags">Hashtags</label>
+        <input id="hashtags" type="text" data-i18n-placeholder="hashtagsPh" placeholder="#action, #magic" />
+    </div>
+</div>
+<div class="form-group full">
+    <label data-i18n="synopsis">Synopsis</label>
+    <textarea id="synopsis" data-i18n-placeholder="synopsisPh" placeholder="Describe your story..."></textarea>
+</div>
+<div class="form-group full">
+    <label data-i18n="coverImage">Cover Image</label>
+    <input id="cover_image_file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+    <img id="coverPreview" src="" alt="" style="display:none; max-width:150px; margin-top:10px; border-radius:8px;" />
+</div>
+<div class="popup-footer">
+    <button class="btn-cancel" id="cancelBtn" data-i18n="cancel">Cancel</button>
+    <button id="createNovel" class="btn-create">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <span data-i18n="createNovel">Create Novel</span>
+    </button>
+</div>
+</div>
+</div>
+<!-- Delete Confirm Popup -->
+<div class="popup" id="deletePopup">
+    <div class="popup-box small-popup">
+        <div class="popup-header">
+            <h2 data-i18n="confirmDelete">Confirm Delete</h2>
+            <button class="popup-close" id="deletePopupClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="delete-msg" data-i18n="deleteMsg">Are you sure you want to delete this novel? This action cannot be undone.</p>
+        <div class="popup-footer">
+            <button class="btn-cancel" id="cancelDeleteBtn" data-i18n="cancel">Cancel</button>
+            <button id="confirmDeleteBtn" class="btn-danger">
+                <i class="fa-solid fa-trash"></i>
+                <span data-i18n="delete">Delete</span>
+            </button>
+        </div>
+    </div>
+</div>
+<!-- Withdraw Popup -->
+<div class="popup" id="withdrawPopup">
+    <div class="popup-box small-popup">
+        <div class="popup-header">
+            <h2><i class="fa-solid fa-money-bill-transfer"></i> <span data-i18n="withdrawTitle">تحويل الكوينز</span></h2>
+            <button class="popup-close" id="withdrawPopupClose"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <p class="delete-msg" style="margin-bottom:16px;">
+            <span data-i18n="withdrawCoinsAvail">الكوينز المتاحة:</span>
+            <strong id="withdrawAvailableCoins">0</strong>.<br>
+            <small style="color:var(--text-muted); opacity:0.75;" data-i18n="withdrawNote">ملاحظة: الطلب سيكون معلقاً — سيتواصل معك الفريق لإتمام التحويل.</small>
+        </p>
+        <div class="form-group full">
+            <label data-i18n="withdrawAmount">كمية الكوينز للتحويل</label>
+            <input id="withdrawAmount" type="number" min="1" placeholder="مثلاً: 500" />
+        </div>
+        <div class="popup-footer">
+            <button class="btn-cancel" id="cancelWithdrawBtn" data-i18n="cancel">Cancel</button>
+            <button id="confirmWithdrawBtn" class="btn-create">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span data-i18n="sendRequest">إرسال الطلب</span>
+            </button>
+        </div>
+    </div>
+</div>
+<script src="create.js"></script>
+</body>
+</html>

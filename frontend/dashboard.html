@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oktob | Author Dashboard</title>
+    <link rel="stylesheet" href="oktob.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .dashboard-container { max-width: 1200px; margin: 40px auto; padding: 20px; display: grid; grid-template-columns: 1fr 3fr; gap: 30px; }
+        .sidebar { background: #fff; padding: 25px; border-radius: 20px; box-shadow: var(--shadow); height: fit-content; }
+        .sidebar h3 { margin-bottom: 20px; }
+        .sidebar-menu { list-style: none; }
+        .sidebar-menu li { margin-bottom: 15px; }
+        .sidebar-menu a { text-decoration: none; color: #555; font-weight: 500; display: block; padding: 10px; border-radius: 10px; transition: 0.3s; }
+        .sidebar-menu a.active, .sidebar-menu a:hover { background: var(--primary); color: white; }
+        .main-content { background: #fff; padding: 35px; border-radius: 20px; box-shadow: var(--shadow); }
+        .header-action { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .create-btn-dash { padding: 12px 25px; background: var(--primary); color: white; text-decoration: none; border-radius: 30px; font-weight: 600; transition: 0.3s; }
+        .create-btn-dash:hover { background: var(--primary-dark); }
+        .novel-list-item { display: flex; align-items: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .novel-list-item img { width: 60px; height: 80px; object-fit: cover; border-radius: 8px; }
+        .novel-details { flex: 1; }
+        .novel-details h4 { font-size: 18px; margin-bottom: 5px; }
+        .novel-details span { font-size: 13px; color: #888; background: #eee; padding: 3px 10px; border-radius: 20px; }
+        .manage-btns { display: flex; gap: 10px; }
+        .manage-btns a { text-decoration: none; padding: 8px 15px; border-radius: 8px; font-size: 14px; font-weight: 500; }
+        .btn-edit { background: #ecebff; color: var(--primary); }
+        .btn-chapters { background: #2ed573; color: white; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="oktob.html" class="logo"><img src="logo.png" alt="Oktob"><span>Oktob</span></a>
+                <div class="nav-right"><a href="#" id="logout-btn" class="btn-login">Logout</a></div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <h3 id="welcome-user">Welcome, Author</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active">My Novels</a></li>
+                <li><a href="create.html">Create New Novel</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="header-action">
+                <h2>My Stories</h2>
+                <a href="create.html" class="create-btn-dash">+ Write Novel</a>
+            </div>
+            <div id="novels-container">
+                <p>Loading your stories...</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>

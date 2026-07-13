@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top Up Coins - Oktob</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="topup.css">
+</head>
+
+<body>
+    <div class="topup-wrap">
+        <a href="oktob.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Rje3 l Oktob</a>
+
+        <div class="balance-card">
+            <span class="balance-label">Coins dyalek daba</span>
+            <h1 id="currentBalance">— <i class="fa-solid fa-coins"></i></h1>
+        </div>
+
+        <h2 class="section-title">Choisi Pack</h2>
+        <p class="demo-note">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            Hadi version DEMO — mazal ma-t-connectat-ch b chi payment gateway real (CMI / Stripe / PayPal).
+        </p>
+
+        <div class="packs-grid" id="packsGrid">
+            <div class="pack" data-amount="100">
+                <span class="pack-coins">100 <i class="fa-solid fa-coins"></i></span>
+                <span class="pack-price">Demo</span>
+            </div>
+            <div class="pack" data-amount="500">
+                <span class="pack-coins">500 <i class="fa-solid fa-coins"></i></span>
+                <span class="pack-price">Demo</span>
+            </div>
+            <div class="pack" data-amount="1000">
+                <span class="pack-coins">1000 <i class="fa-solid fa-coins"></i></span>
+                <span class="pack-price">Demo</span>
+            </div>
+            <div class="pack" data-amount="5000">
+                <span class="pack-coins">5000 <i class="fa-solid fa-coins"></i></span>
+                <span class="pack-price">Demo</span>
+            </div>
+        </div>
+
+        <div class="custom-amount">
+            <label for="customAmount">Aw kteb amount b rasek</label>
+            <input type="number" id="customAmount" min="1" placeholder="Masalan: 250">
+        </div>
+
+        <button id="confirmTopupBtn" class="btn-confirm" disabled>
+            <i class="fa-solid fa-wallet"></i> Zid Coins
+        </button>
+
+        <p id="topupMsg" class="topup-msg"></p>
+    </div>
+
+    <script src="topup.js"></script>
+</body>
+
+</html>
